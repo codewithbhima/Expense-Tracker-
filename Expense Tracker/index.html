@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Expense Tracker</h1>
+    <div class="actions">
+      <select id="period" aria-label="Month"></select>
+      <button type="button" id="exportBtn">Export CSV</button>
+      <button type="button" id="backupBtn">Backup</button>
+      <button type="button" id="restoreBtn">Restore</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main class="container">
+    <section class="cards" aria-label="Financial overview">
+      <div class="card"><span>Current Balance (all time)</span><strong id="balance"></strong></div>
+      <div class="card income"><span>Income</span><strong id="totalIncome"></strong></div>
+      <div class="card expense"><span>Expenses</span><strong id="totalExpense"></strong></div>
+      <div class="card"><span>Net for period</span><strong id="net"></strong></div>
+    </section>
+
+    <div class="layout">
+      <div class="column">
+        <section class="panel">
+          <h2 id="formTitle">Add Transaction</h2>
+          <form id="form">
+            <label for="type">Type</label>
+            <select id="type">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+
+            <label for="description">Description</label>
+            <input id="description" type="text" maxlength="60" placeholder="e.g. Groceries" required>
+
+            <label for="amount">Amount (₹)</label>
+            <input id="amount" type="number" min="0.01" max="1000000000" step="0.01" placeholder="0.00" required>
+
+            <label for="category">Category</label>
+            <select id="category"></select>
+
+            <label for="date">Date</label>
+            <input id="date" type="date" min="1900-01-01" max="9999-12-31" required>
+
+            <button type="submit" id="submitBtn" class="primary">Add Transaction</button>
+            <button type="button" id="cancelBtn" hidden>Cancel Edit</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2>Insights and Spending by Category</h2>
+          <ul id="insights"></ul>
+          <div id="breakdown"></div>
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="panel">
+          <h2 id="trendTitle">Income vs Expenses</h2>
+          <div class="legend"><span><i class="income"></i>Income</span><span><i class="expense"></i>Expenses</span></div>
+          <div id="trend"></div>
+        </section>
+
+        <section class="panel">
+          <div class="history-head">
+            <h2>Transaction History</h2>
+            <label>Expense category
+              <select id="filter"></select>
+            </label>
+          </div>
+          <p id="filterTotal" hidden></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Description</th><th>Category</th><th class="num">Amount</th><th>Actions</th></tr></thead>
+              <tbody id="list"></tbody>
+            </table>
+          </div>
+          <p id="empty">No transactions yet.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="confirmBox">
+    <form method="dialog">
+      <p>Delete this transaction?</p>
+      <button value="cancel">Cancel</button>
+      <button value="delete" class="danger">Delete</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
